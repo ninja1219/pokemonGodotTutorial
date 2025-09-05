@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://8set13nfgu73"]
+
+[ext_resource type="Texture2D" uid="uid://d1qoyo3pl4pbw" path="res://Assets/Grass/grass_step_animation.png" id="1_a1qm6"]
+[ext_resource type="Script" uid="uid://b5r54ofgv7htc" path="res://grass_step_effect.gd" id="2_ikwv3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikwv3"]
+atlas = ExtResource("1_a1qm6")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02is7"]
+atlas = ExtResource("1_a1qm6")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2ulr"]
+atlas = ExtResource("1_a1qm6")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4u3j"]
+atlas = ExtResource("1_a1qm6")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hwtsh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikwv3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02is7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2ulr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4u3j")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="GrassStepEffect" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_hwtsh")
+centered = false
+script = ExtResource("2_ikwv3")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]
